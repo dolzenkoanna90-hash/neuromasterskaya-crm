@@ -1,0 +1,15 @@
+:root{font:16px/1.5 system-ui,-apple-system,sans-serif;color:#203b3e;background:#edf2ef;--accent:#205d51;--line:#cbd9d0}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header{background:#173f39;color:#fff;border-bottom:4px solid #d5bd79}.wrap{max-width:70rem;margin:auto;padding:1.2rem clamp(1rem,4vw,2.4rem)}.head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.eyebrow{margin:0;color:#e5dfbe}h1{font:clamp(2rem,7vw,3.8rem)/1.12 Georgia,serif;margin:.25rem 0}h2,h3{line-height:1.25;margin:0 0 .65rem}p{margin:.5rem 0;overflow-wrap:anywhere}.panel,article,.metric{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,1.65rem);margin:.8rem 0}#login{max-width:37rem}details{margin-top:1.25rem}.filters,.metrics,.actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:flex-end}.filters label{flex:1 1 11rem}.metric{flex:1 1 8rem;margin:0;background:#f9fbf7}.metric strong{display:block;font-size:1.8rem}label{display:grid;gap:.25rem;margin:.5rem 0;min-width:0}input,select,button,textarea{font:inherit;border:1px solid #819d91;border-radius:.65rem;padding:.58rem .78rem;min-height:44px;background:white;color:inherit}input,select,textarea{width:100%;min-width:0}button{background:var(--accent);color:white;cursor:pointer}button.secondary{background:#fff;color:#24564e}button:disabled{opacity:.55}textarea{resize:vertical}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9a6f13;outline-offset:3px}.meta,#sync{color:#4a6560;white-space:pre-line}.summary{white-space:pre-wrap}#notice:empty{display:none}#notice{background:#fbf0d7;padding:.7rem 1rem;border-radius:.6rem}article{background:#f8fbf8}@media(max-width:500px){.filters label{flex-basis:100%}.filters button,.actions button{flex-grow:1}.wrap{padding-inline:1rem}}
+.remember{display:flex;align-items:center;gap:.65rem}.remember input{width:1.2rem;min-height:1.2rem}#first-login{margin-top:1.5rem}#password-setup{max-width:37rem}#password-login button,#set-password button{margin-top:.65rem}
+
+.password-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem;
+  align-items: stretch;
+  margin-bottom: .75rem;
+}
+
+#login .password-toggle, #password-setup .password-toggle {
+  margin: 0;
+  min-height: 44px;
+}

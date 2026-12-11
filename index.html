@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://ifyocedyuatrojbnyoem.supabase.co; base-uri 'none'; form-action 'none'"><title>НейроМастерская · CRM</title><link rel="stylesheet" href="./style.css?v=6"><script defer src="./app.js?v=6"></script></head><body>
+<header><div class="wrap head"><div><p class="eyebrow">Личный кабинет</p><h1>НейроМастерская</h1></div><button id="logout" class="secondary" hidden>Выйти из CRM</button></div></header>
+<main class="wrap"><p id="notice" role="status" aria-live="polite"></p>
+<section id="login" class="panel">
+<h2>Вход в CRM</h2>
+<form id="password-login">
+<label>Gmail<input id="account-email" type="email" autocomplete="username" value="dolzenkoanna90@gmail.com" readonly></label>
+<label for="account-password">Пароль</label>
+<div class="password-field">
+<input id="account-password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+<button type="button" class="secondary password-toggle" aria-controls="account-password">Показать</button>
+</div>
+<label class="remember"><input id="remember" type="checkbox" checked>Запомнить вход на этом устройстве</label>
+<button type="submit">Войти</button>
+</form>
+<details id="first-login"><summary>Первый вход или забыли пароль</summary>
+<p>Получите письмо для первоначального входа и установки пароля.</p>
+<button id="magic" type="button">Получить письмо для входа</button>
+<button id="paste-link" class="secondary" type="button">Вставить ссылку и войти</button>
+<details id="manual"><summary>Вставить ссылку вручную</summary><form id="verify"><label>Ссылка из письма<textarea required rows="3" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea></label><button>Подтвердить вход</button></form></details>
+</details>
+</section>
+<section id="password-setup" class="panel" hidden>
+<h2>Задайте пароль для CRM</h2>
+<p>Этот пароль понадобится для следующих входов в кабинет.</p>
+<form id="set-password">
+<label>Gmail<input type="email" autocomplete="username" value="dolzenkoanna90@gmail.com" readonly></label>
+<label for="new-password">Новый пароль</label>
+<div class="password-field">
+<input id="new-password" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" required>
+<button type="button" class="secondary password-toggle" aria-controls="new-password">Показать</button>
+</div>
+<label for="confirm-password">Повторите пароль</label>
+<div class="password-field">
+<input id="confirm-password" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" required>
+<button type="button" class="secondary password-toggle" aria-controls="confirm-password">Показать</button>
+</div>
+<button type="submit">Сохранить пароль и открыть кабинет</button>
+</form>
+</section>
+<section id="cabinet" hidden><div id="metrics" class="metrics"></div><section class="panel"><h2>Обращения</h2><div class="filters"><label>Поиск<input id="search" type="search" placeholder="Имя, тема или текст"></label><label>Источник<select id="source"><option value="">Все источники</option><option value="gmail">Gmail</option><option value="instagram">Instagram</option></select></label><label>Статус<select id="status"><option value="">Все статусы</option><option value="new">Новые</option><option value="in_progress">В работе</option><option value="answered">Отвечено</option><option value="archived">Архив</option></select></label><button class="secondary" id="reload">Обновить</button></div><div id="cards"></div></section><section class="panel"><h2>Импорт</h2><p id="sync"></p></section></section>
+</main><template id="card"><article><div class="meta"></div><h3></h3><p class="summary"></p><form><label>Статус<select><option value="new">Новое</option><option value="in_progress">В работе</option><option value="answered">Отвечено</option><option value="archived">Архив</option></select></label><label>Черновик ответа<textarea maxlength="12000" rows="4"></textarea></label><div class="actions"><button>Сохранить</button><button type="button" class="secondary copy">Скопировать ответ</button></div></form></article></template></body></html>

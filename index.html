@@ -1,9 +1,13 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://ifyocedyuatrojbnyoem.supabase.co; base-uri 'none'; form-action 'none'"><title>НейроМастерская · CRM</title><link rel="stylesheet" href="./style.css?v=6"><script defer src="./app.js?v=6"></script></head><body>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://ifyocedyuatrojbnyoem.supabase.co; base-uri 'none'; form-action 'none'"><title>НейроМастерская · CRM</title><link rel="stylesheet" href="./style.css?v=7"><script defer src="./app.js?v=7"></script></head><body>
 <header><div class="wrap head"><div><p class="eyebrow">Личный кабинет</p><h1>НейроМастерская</h1></div><button id="logout" class="secondary" hidden>Выйти из CRM</button></div></header>
 <main class="wrap"><p id="notice" role="status" aria-live="polite"></p>
 <section id="login" class="panel">
 <h2>Вход в CRM</h2>
+<p>Получите письмо в Gmail и нажмите в нём кнопку входа.</p>
+<button id="magic" type="button">Войти по письму Gmail</button>
+<label class="remember"><input id="remember" type="checkbox" checked>Запомнить вход на этом устройстве</label>
+<details><summary>Войти с паролем</summary>
 <form id="password-login">
 <label>Gmail<input id="account-email" type="email" autocomplete="username" value="dolzenkoanna90@gmail.com" readonly></label>
 <label for="account-password">Пароль</label>
@@ -11,12 +15,10 @@
 <input id="account-password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
 <button type="button" class="secondary password-toggle" aria-controls="account-password">Показать</button>
 </div>
-<label class="remember"><input id="remember" type="checkbox" checked>Запомнить вход на этом устройстве</label>
 <button type="submit">Войти</button>
-</form>
-<details id="first-login"><summary>Первый вход или забыли пароль</summary>
-<p>Получите письмо для первоначального входа и установки пароля.</p>
-<button id="magic" type="button">Получить письмо для входа</button>
+</form></details>
+<details id="first-login"><summary>Помощь со ссылкой из письма</summary>
+<p>Если письмо открылось в другом браузере, сюда можно вставить ссылку для входа.</p>
 <button id="paste-link" class="secondary" type="button">Вставить ссылку и войти</button>
 <details id="manual"><summary>Вставить ссылку вручную</summary><form id="verify"><label>Ссылка из письма<textarea required rows="3" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea></label><button>Подтвердить вход</button></form></details>
 </details>

@@ -136,8 +136,11 @@ $('set-password').onsubmit=async event=>{
 };
 $('magic').onclick=async()=>{
  $('magic').disabled=true;
- try{await request('/auth/v1/recover',{email:owner},{query:'?redirect_to='+encodeURIComponent(appUrl.href)});info('Письмо отправлено в Gmail. Используйте его для установки пароля.')}
- catch(error){info('Не удалось отправить ссылку. '+error.message)}finally{$('magic').disabled=false}
+ try{
+  await request('/auth/v1/otp',{email:owner,create_user:false},{query:'?redirect_to='+encodeURIComponent(appUrl.href)});
+  info('Письмо отправлено в Gmail. Откройте последнее письмо и нажмите Log In. Повторный запрос будет доступен через минуту.');
+  setTimeout(()=>{$('magic').disabled=false},60000);
+ }catch(error){info('Не удалось отправить ссылку. '+error.message);$('magic').disabled=false}
 };
 async function confirmEmailLink(value){
  const form=$('verify'),button=form.querySelector('button'),input=form.querySelector('textarea');
@@ -149,7 +152,7 @@ async function confirmEmailLink(value){
   const token_hash=directLink?url.searchParams.get('token'):fragment.get('verify_token');
   const type=directLink?url.searchParams.get('type'):fragment.get('type');
   if(url.protocol!=='https:'||!/^[a-f0-9]{40,128}$/i.test(token_hash??'')||!['magiclink','signup','email','recovery'].includes(type)) throw new Error('Скопируйте полную ссылку для входа из письма.');
-  input.value='';await loginWith(await request('/auth/v1/verify',{token_hash,type}),true);
+  input.value='';await loginWith(await request('/auth/v1/verify',{token_hash,type}),type==='recovery');
  }catch(error){info('Не удалось подтвердить вход. '+error.message)}finally{button.disabled=false;$('paste-link').disabled=false}
 }
 $('verify').onsubmit=event=>{
